@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canopy and Pane greenhouse</title>
+<meta name="description" content="Greenhouse and nursery: plant shop, live climate dashboard, watering planner, workshops and contact.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Canopy and Pane home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 4l13 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 14v14h20V14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 28V17M16 22c-4 0-5-3-5-5 3 0 5 1 5 5Zm0-2c3 0 5-2 5-5-3 0-5 2-5 5Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      Canopy &amp; Pane
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#plants">Plants</a><a href="#climate">Climate</a><a href="#planner">Care planner</a><a href="#visit">Visit</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span aria-hidden="true">◐</span> Theme</button>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="Open cart">Cart <span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Family-run greenhouse &amp; nursery</p>
+        <h1>Grown under glass, <em>ready for your windowsill.</em></h1>
+        <p class="lede">Every plant spends its first months in a climate-controlled house, hardened off slowly, then potted by hand. Browse what is in stock, plan its watering, and come see the glasshouse on a Saturday.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#plants">Shop plants</a>
+          <a class="btn" href="#planner">Plan your watering</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>12</b>varieties in stock</div>
+          <div><b>3</b>climate zones</div>
+          <div><b>₹999</b>free delivery above</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div id="heroHouse"></div>
+        <div class="live" aria-live="off">
+          <div><div class="lbl"><span class="dot"></span>Tropical house, live</div><div class="val mono" id="heroT">--</div></div>
+          <div><div class="lbl">Humidity</div><div class="val mono" id="heroH">--</div></div>
+          <div><div class="lbl">Soil moisture</div><div class="val mono" id="heroS">--</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="plants">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Plant catalog</p>
+        <h2>Potted, labelled and in stock this week</h2>
+        <p>Filter by type or by the light you have at home. Each plant lists how often it likes water, so you know what you are taking on.</p>
+      </div>
+      <div class="toolbar">
+        <div class="field search"><label for="q">Search</label><input id="q" type="search" placeholder="Try basil, fern, cactus"></div>
+        <div class="field sel"><label for="lightSel">Light at home</label>
+          <select id="lightSel"><option value="">Any light</option><option>Low</option><option>Medium</option><option>Bright</option></select></div>
+        <div class="field sel"><label for="sortSel">Sort by</label>
+          <select id="sortSel"><option value="feat">Featured</option><option value="pa">Price, low to high</option><option value="pd">Price, high to low</option><option value="nm">Name</option></select></div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Plant type"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="climate">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Inside the glasshouse</p>
+        <h2>Three climates, one set of instruments</h2>
+        <p>A plant that is happy in the tropical house would sulk in the succulent bay. Here is how each zone is doing, with the target range for temperature, humidity and soil moisture.</p>
+      </div>
+      <div class="zones" id="zones"></div>
+      <p class="simnote">This panel runs a simulated sensor feed so you can try the controls. Vent, mist and shade change the readings within a few seconds.</p>
+    </div>
+  </section>
+
+  <section class="block band" id="planner">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Care planner</p>
+        <h2>When should this plant get water?</h2>
+        <p>Choose a plant and describe where it will live. The planner adjusts our greenhouse schedule for pot size, light and season, and lays out the next four weeks.</p>
+      </div>
+      <div class="planner">
+        <form class="form-grid" id="planForm" onsubmit="return false">
+          <div class="field"><label for="pPlant">Plant</label><select id="pPlant"></select></div>
+          <div class="field"><span class="label" id="potLbl">Pot size</span>
+            <div class="seg" id="segPot" role="group" aria-labelledby="potLbl">
+              <button type="button" data-v="0.7" aria-pressed="false">Small (up to 4 in)</button>
+              <button type="button" data-v="1" aria-pressed="true">Medium (6 in)</button>
+              <button type="button" data-v="1.35" aria-pressed="false">Large (8 in+)</button>
+            </div></div>
+          <div class="field"><span class="label" id="litLbl">Where it lives</span>
+            <div class="seg" id="segLit" role="group" aria-labelledby="litLbl">
+              <button type="button" data-v="0.8" aria-pressed="false">Sunny window</button>
+              <button type="button" data-v="1" aria-pressed="true">Bright, indirect</button>
+              <button type="button" data-v="1.3" aria-pressed="false">Low light</button>
+            </div></div>
+          <div class="field"><span class="label" id="seaLbl">Season</span>
+            <div class="seg" id="segSea" role="group" aria-labelledby="seaLbl">
+              <button type="button" data-v="summer" aria-pressed="false">Summer (Mar to Jun)</button>
+              <button type="button" data-v="monsoon" aria-pressed="false">Monsoon (Jul to Sep)</button>
+              <button type="button" data-v="winter" aria-pressed="false">Winter (Oct to Feb)</button>
+            </div></div>
+        </form>
+        <div class="result" aria-live="polite">
+          <div><p class="eyebrow" id="rName">Plant</p><p class="big" id="rEvery">--</p></div>
+          <div class="stats">
+            <div>Water each time<b id="rMl">--</b></div>
+            <div>Feed every<b id="rFeed">--</b></div>
+            <div>Next watering<b id="rNext">--</b></div>
+          </div>
+          <div><div class="cal" id="cal"></div></div>
+          <div class="legend"><span><i></i>Water</span><span>Outlined square is today</span></div>
+          <p class="tip" id="rTip"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap visit">
+      <div>
+        <p class="eyebrow">Visit the glasshouse</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,3rem)">Walk the rows, pick your own</h2>
+        <p class="lede" style="margin-top:.8rem">Entry is free. Staff are happy to repot your purchase on the spot.</p>
+        <div class="hours">
+          <div><span>Tuesday to Friday</span><span class="mono">9:00 to 18:00</span></div>
+          <div><span>Saturday and Sunday</span><span class="mono">8:00 to 19:00</span></div>
+          <div><span>Monday</span><span class="mono">Closed</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:.8rem">Saturday workshops</p>
+        <div class="ws" id="ws"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="contact">
+    <div class="wrap two">
+      <div>
+        <div class="sec-head" style="margin-bottom:1rem"><p class="eyebrow">Common questions</p><h2>Before you order</h2></div>
+        <details open><summary>How are plants packed for delivery?</summary><p>Each pot is wrapped, braced in a box and labelled with its care schedule. Plants travel upright and leave our glasshouse the same day you confirm.</p></details>
+        <details><summary>What if my plant arrives damaged?</summary><p>Send us a photo within 48 hours of delivery and we will replace it or refund it.</p></details>
+        <details><summary>Do you offer bulk orders for offices and events?</summary><p>Yes. Use the form and tell us the quantity, the light conditions and the date you need them.</p></details>
+        <details><summary>Can I pick up instead of paying for delivery?</summary><p>Choose pickup at checkout and collect from the front desk during opening hours. Pickup is always free.</p></details>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:1rem"><p class="eyebrow">Write to us</p><h2>Ask the growers</h2></div>
+        <form id="contactForm" class="form-grid" novalidate>
+          <div class="field"><label for="cName">Your name</label><input id="cName" type="text" autocomplete="name"><div class="err" id="eName"></div></div>
+          <div class="field"><label for="cMail">Email</label><input id="cMail" type="email" autocomplete="email"><div class="err" id="eMail"></div></div>
+          <div class="field"><label for="cTopic">Topic</label><select id="cTopic"><option>Plant care question</option><option>Bulk or event order</option><option>Workshop booking</option><option>Something else</option></select></div>
+          <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="4"></textarea><div class="err" id="eMsg"></div></div>
+          <button class="btn primary" type="submit">Send message</button>
+          <div id="cOk" class="ok" hidden></div>
+        </form>
+        <p class="sample">This is a sample site. Messages are not sent anywhere, and the address and contact details below are placeholders to replace with your own.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Canopy &amp; Pane Greenhouse · 14 Nursery Lane (sample address)</span>
+    <span class="mono">+91 00000 00000 · hello@example.com</span>
+    <span>© <span id="year"></span> Canopy &amp; Pane</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <header><h2>Your cart</h2><button class="icon-btn" id="closeCart" type="button">Close</button></header>
+  <div class="d-body" id="cartBody"></div>
+  <form class="d-foot" id="checkout" novalidate>
+    <div class="sumrow"><span>Subtotal</span><span class="mono" id="sSub">₹0</span></div>
+    <div class="sumrow"><span id="shipLbl">Delivery</span><span class="mono" id="sShip">₹0</span></div>
+    <div class="sumrow tot"><span>Total</span><span id="sTot">₹0</span></div>
+    <div class="radios" role="group" aria-label="Fulfilment">
+      <label><input type="radio" name="ful" value="pickup" checked> Pickup</label>
+      <label><input type="radio" name="ful" value="delivery"> Delivery</label>
+    </div>
+    <div class="field"><label for="oName">Name</label><input id="oName" type="text" autocomplete="name"></div>
+    <div class="field"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel"></div>
+    <div class="err" id="oErr"></div>
+    <button class="btn primary" type="submit" id="placeBtn">Place order request</button>
+  </form>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
