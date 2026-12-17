@@ -2,8 +2,12 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+<<<<<<< HEAD
       <module fileurl="file://$PROJECT_DIR$/University Enrollment System.iml" filepath="$PROJECT_DIR$/University Enrollment System.iml" />
       <module fileurl="file://$PROJECT_DIR$/lib/lib.iml" filepath="$PROJECT_DIR$/lib/lib.iml" />
+=======
+      <module fileurl="file://$PROJECT_DIR$/jdbcproject1.iml" filepath="$PROJECT_DIR$/jdbcproject1.iml" />
+>>>>>>> 4f4b34d13365e073dc560d9811f15ea7c9874732
     </modules>
   </component>
 </project>
